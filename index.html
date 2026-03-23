@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f0f0f; --paper: #f7f4ef; --accent: #c8392b;
+    --gold: #c9a84c; --muted: #6b6460; --border: #ddd8d0; --card: #ffffff;
+  }
+  body { background: var(--paper); font-family: 'DM Sans', sans-serif; color: var(--ink); min-height: 100vh; padding: 40px 20px; }
+  .page { max-width: 860px; margin: 0 auto; animation: fadeUp 0.8s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  .top-name-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; margin-bottom: 4px; }
+  .top-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+  .top-name span { color: var(--accent); }
+  .top-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+
+  .header { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--border); padding: 36px 0 28px; margin-bottom: 48px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+  .header-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 46px); font-weight: 900; line-height: 1.05; color: var(--ink); }
+  .header h1 span { color: var(--accent); }
+  .header-meta { text-align: right; }
+  .header-meta .period { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 6px; }
+  .header-meta .role-tag { display: inline-block; background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 14px; }
+
+  .intro { background: var(--ink); color: var(--paper); padding: 28px 36px; margin-bottom: 52px; position: relative; animation: fadeUp 0.8s 0.15s ease both; }
+  .intro::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 120px; color: var(--accent); opacity: 0.25; position: absolute; top: -20px; left: 24px; line-height: 1; }
+  .intro p { font-size: 15.5px; line-height: 1.8; font-weight: 300; position: relative; z-index: 1; }
+  .intro strong { color: var(--gold); font-weight: 600; }
+
+  .impact-block { background: var(--card); border: 1px solid var(--border); padding: 28px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin-bottom: 52px; animation: fadeUp 0.8s 0.35s ease both; }
+  .impact-stat { text-align: center; padding: 12px; border-right: 1px solid var(--border); }
+  .impact-stat:last-child { border-right: none; }
+  .impact-stat .num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--accent); display: block; line-height: 1; margin-bottom: 6px; }
+  .impact-stat .label { font-size: 12px; color: var(--muted); font-weight: 500; line-height: 1.4; }
+
+  .section { margin-bottom: 52px; animation: fadeUp 0.8s ease both; }
+  .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.1em; flex-shrink: 0; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--ink); }
+  .section-icon { margin-left: auto; font-size: 22px; opacity: 0.6; }
+
+  .contrib-grid { display: grid; gap: 16px; }
+  .contrib-card { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 20px 24px; transition: border-color 0.2s, box-shadow 0.2s; }
+  .contrib-card:hover { border-left-color: var(--gold); box-shadow: 4px 4px 0 var(--border); }
+  .contrib-card h4 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .contrib-card h4 .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+  .contrib-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .contrib-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--paper); border: 1px solid var(--border); color: var(--muted); padding: 3px 9px; }
+
+  .section.side .contrib-card { border-left-color: var(--gold); }
+  .section.side .contrib-card:hover { border-left-color: var(--accent); }
+  .section.side .contrib-card h4 .dot { background: var(--gold); }
+  .section.side .section-num { color: var(--gold); }
+
+  .note-banner { background: #fdf8ee; border: 1px solid #e8ddb5; border-left: 3px solid var(--gold); padding: 14px 20px; margin-bottom: 16px; font-size: 13px; color: #7a6830; font-style: italic; line-height: 1.6; }
+
+  .closing { border-top: 4px solid var(--ink); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.8s 0.5s ease both; }
+  .closing-left p { font-size: 13px; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 0.05em; }
+  .closing-left strong { display: block; font-family: 'Playfair Display', serif; font-size: 22px; color: var(--ink); font-weight: 700; margin-top: 4px; }
+  .closing-left .closing-sub { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: 'DM Mono', monospace; }
+  .closing-badge { background: var(--accent); color: white; padding: 14px 28px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 600px) {
+    .header { grid-template-columns: 1fr; } .header-meta { text-align: left; }
+    .impact-stat { border-right: none; border-bottom: 1px solid var(--border); }
+    .impact-stat:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-name-bar">
+    <div class="top-name">Siddharth <span>Verma</span></div>
+    <div class="top-date">March 2026</div>
+  </div>
+
+  <div class="header">
+    <div>
+      <div class="header-label">Internship · Contribution Summary</div>
+      <h1>Responsibilities &amp;<br><span>Key Contributions</span></h1>
+    </div>
+    <div class="header-meta">
+      <div class="period">Jan 2026 — Mar 2026</div>
+      <div class="role-tag">Software Engineer</div>
+    </div>
+  </div>
+
+  <div class="intro">
+    <p>
+      Over the course of this internship, I had the opportunity to explore and contribute across
+      <strong>multiple technical domains</strong> — from building and shipping a full product,
+      to setting up marketing analytics infrastructure, managing server environments, and diving into
+      <strong>AI-assisted development workflows</strong>. Each area came with its own learning curve,
+      and navigating them has given me a much broader perspective on how technology serves a business —
+      not just in code, but in <strong>growth, visibility, security, and day-to-day operations</strong>.
+    </p>
+  </div>
+
+  <div class="impact-block">
+    <div class="impact-stat">
+      <span class="num">1</span>
+      <div class="label">Full-Stack Application<br>Delivered</div>
+    </div>
+    <div class="impact-stat">
+      <span class="num">2–3</span>
+      <div class="label">Mini Applications<br>Configured & Deployed</div>
+    </div>
+    <div class="impact-stat">
+      <span class="num">4+</span>
+      <div class="label">Tech Domains<br>Explored</div>
+    </div>
+  </div>
+
+  <!-- SECTION 01 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Product Development & Engineering</h2>
+      <span class="section-icon">⚙️</span>
+    </div>
+    <div class="contrib-grid">
+
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Built & Delivered Drone Repair Management Application</h4>
+        <p>Designed, developed, and deployed a full-scale internal repair management application — covering the complete customer lifecycle from intake to resolution, real-time status tracking, and operational workflows for drone repairs. This was a meaningful end-to-end product ownership experience.</p>
+        <div class="tags"><span class="tag">Full-Stack</span><span class="tag">Product Ownership</span><span class="tag">Internal Tools</span></div>
+      </div>
+
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Application Handover & Deployment Automation</h4>
+        <p>Led the transition of the company's core application from a third-party vendor to fully in-house ownership. After understanding the existing codebase — which had accumulated risky manual deployment practices and no change tracking — I designed and executed a structured migration plan. This involved setting up a GitHub-based automated deployment pipeline, testing the new setup in parallel with the live environment, and finally switching the main domain over with zero downtime. The result was a more stable, automated, and auditable deployment process that the company now owns entirely.</p>
+        <div class="tags"><span class="tag">Automation</span><span class="tag">App Handover</span><span class="tag">GitHub CI/CD</span><span class="tag">Deployment Pipeline</span><span class="tag">Migration</span></div>
+      </div>
+
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Configured & Deployed Static SPAs</h4>
+        <p>Configured and deployed 2–3 static single-page applications — including Jetayu One, a Holi offer page, and the Repairs application. These were React/TypeScript codebases; I understood them, made the required changes, and handled their deployment on the server independently.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SPA Deployment</span><span class="tag">Server Config</span></div>
+      </div>
+
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Server Management & Security Practices</h4>
+        <p>Gained practical understanding of server management — including how to access and navigate server environments, working with cPanel, WHM, File Manager, and SSH login. Also explored security best practices such as protection from DOS attacks, managing public_html directories, configuring symlinks, and understanding which approaches are considered safer in a production server context.</p>
+        <div class="tags"><span class="tag">cPanel</span><span class="tag">WHM</span><span class="tag">SSH</span><span class="tag">Security</span><span class="tag">DOS Protection</span><span class="tag">Symlinks</span></div>
+      </div>
+
+      <div class="contrib-card">
+        <h4><span class="dot"></span>DNS Management & Domain Configuration</h4>
+        <p>Learned and practiced DNS management — allocating subdomains to mini applications (e.g. staging.domain.com), installing SSL certificates, creating A records in GoDaddy, and configuring .htaccess files for HTTP to HTTPS redirects and other routing needs.</p>
+        <div class="tags"><span class="tag">DNS</span><span class="tag">SSL</span><span class="tag">GoDaddy</span><span class="tag">.htaccess</span><span class="tag">Subdomains</span></div>
+      </div>
+
+      <div class="contrib-card">
+        <h4><span class="dot"></span>UI/UX Design Contributions — Figma</h4>
+        <p>Contributed to the early UI/UX design of the internal Repairs Management application — creating wireframes and UI screens for key views including Create Ticket, View All Tickets, and Edit Ticket. Decisions around colour, typography, and layout were made independently, giving me a grounded introduction to product design thinking.</p>
+        <div class="tags"><span class="tag">Figma</span><span class="tag">UI Design</span><span class="tag">Wireframing</span><span class="tag">UX Flows</span></div>
+      </div>
+
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Application Management & Production Support</h4>
+        <p>Took responsibility for maintaining all active company applications — handling feature updates and resolving production-level issues as they arose. Working directly with live systems gave me practical exposure to how small technical decisions can have real business impact.</p>
+        <div class="tags"><span class="tag">Maintenance</span><span class="tag">Debugging</span><span class="tag">Production Support</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 02 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Marketing Technology & Analytics</h2>
+      <span class="section-icon">📊</span>
+    </div>
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Analytics Infrastructure — GTM & GA4 Setup</h4>
+        <p>Learned and configured Google Tag Manager and Google Analytics 4 from scratch — establishing reliable data pipelines to track user behaviour and business-critical events. This introduced me to how data-driven decisions are actually made within a growing organisation.</p>
+        <div class="tags"><span class="tag">GTM</span><span class="tag">GA4</span><span class="tag">Data Layer</span></div>
+      </div>
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Meta Conversion API Integration</h4>
+        <p>Implemented server-side Meta Conversion API to improve ad attribution accuracy — understanding first-hand how browser-side tracking limitations affect marketing performance, and how server-side solutions address that gap.</p>
+        <div class="tags"><span class="tag">Meta CAPI</span><span class="tag">Server-Side Tracking</span><span class="tag">Ad Attribution</span></div>
+      </div>
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Stape Server-Side Container Configuration</h4>
+        <p>Set up and configured a Stape server-side tagging container — learning how modern, privacy-aligned marketing measurement infrastructure works at a technical level beyond simply placing scripts on a page.</p>
+        <div class="tags"><span class="tag">Stape</span><span class="tag">Server-Side Tagging</span><span class="tag">Privacy-First Tracking</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 03 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">SEO & Content Infrastructure</h2>
+      <span class="section-icon">🔍</span>
+    </div>
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <h4><span class="dot"></span>WordPress Blog Architecture & Template Fixes</h4>
+        <p>Audited and restructured the company's blog content — fixing broken templates and improving layout consistency. Learned how content structure and presentation directly affect how search engines interpret and rank a page.</p>
+        <div class="tags"><span class="tag">WordPress</span><span class="tag">Template Fixes</span><span class="tag">Content Structure</span></div>
+      </div>
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Yoast SEO Implementation & Optimisation</h4>
+        <p>Configured Yoast SEO across blog properties — working on meta data, structured data markup, and on-page signals. This introduced me to how technical SEO sits at the intersection of development and content strategy.</p>
+        <div class="tags"><span class="tag">Yoast SEO</span><span class="tag">On-Page SEO</span><span class="tag">Structured Data</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 04 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">AI & Emerging Technology</h2>
+      <span class="section-icon">🤖</span>
+    </div>
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Claude AI & Claude Code CLI — Research & Integration</h4>
+        <p>Independently researched, studied, and integrated Claude AI and the Claude Code CLI into the development workflow. The process involved significant self-directed learning — understanding how AI-assisted development works, configuring the local environment correctly, and exploring how these tools can meaningfully improve development quality and speed going forward.</p>
+        <div class="tags"><span class="tag">Claude AI</span><span class="tag">Claude Code CLI</span><span class="tag">AI Tooling</span><span class="tag">Self-Directed Learning</span></div>
+      </div>
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Jetayu Gadgets — DJI Drone Offers Page</h4>
+        <p>Built and delivered a dedicated Offers page for Jetayu Gadgets using Claude Code CLI as the primary development tool — a hands-on exploration of AI-assisted feature delivery. The page includes live offer cards with countdown timers, an interactive deal calculator showing per-drone savings, a trade-in bonus strip, and a WhatsApp-first conversion flow where every section ends with a pre-filled CTA for instant deal claiming.</p>
+        <div class="tags"><span class="tag">Claude Code CLI</span><span class="tag">React</span><span class="tag">AI-Assisted Dev</span><span class="tag">Conversion Design</span><span class="tag">WhatsApp CTA</span><span class="tag">DJI</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 05 -->
+  <div class="section side">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Side Projects & Assignments Explored</h2>
+      <span class="section-icon">🔭</span>
+    </div>
+    <div class="note-banner">
+      The following represents research and exploration work — areas I studied and analysed independently, even where execution or implementation is still pending or undecided.
+    </div>
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <h4><span class="dot"></span>Zoho CRM + MyOperator + AiSensy — Integration Research</h4>
+        <p>Studied the integration possibilities and trade-offs between three platforms: AiSensy for WhatsApp automation, MyOperator for call automation, and Zoho CRM as a unified lead management hub. The goal was to understand how all incoming leads — across channels — could be consolidated into a single platform without duplication. Gained a clear picture of what each tool does well, where they overlap, and how they can be connected to reduce operational redundancy for the sales and support teams.</p>
+        <div class="tags"><span class="tag">Zoho CRM</span><span class="tag">MyOperator</span><span class="tag">AiSensy</span><span class="tag">WhatsApp Automation</span><span class="tag">Lead Management</span><span class="tag">CRM Integration</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <div class="closing-left">
+      <p>Submitted by</p>
+      <strong>Siddharth Verma</strong>
+      <div class="closing-sub">Software Engineering Intern &nbsp;·&nbsp; Gurgaon, India &nbsp;·&nbsp; March 2026</div>
+    </div>
+    <div class="closing-badge">Ready for Full-Time</div>
+  </div>
+
+</div>
+</body>
+</html>
